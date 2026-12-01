@@ -1,0 +1,25 @@
+
+class Solution {
+    public int pivotIndex(int[] nums) {
+
+        int totelsum = 0;
+        int totellength = 0;
+
+        for (int i = 0; i < nums.length; i++) {
+            totelsum = totelsum + nums[i];
+        }
+
+        for (int i = 0; i < nums.length; i++) {
+
+            int righttotel = totelsum - totellength - nums[i];
+
+            if (righttotel == totellength) {
+                return i;
+            }
+
+            totellength += nums[i];
+        }
+
+        return -1;
+    }
+}
